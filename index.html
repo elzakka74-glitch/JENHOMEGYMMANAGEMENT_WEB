@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jen Home Gym</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+<style>
+:root{
+  --bg:#f7faf7; --card:#ffffff; --ink:#15281e; --muted:#5f7368; --line:#e1ebe4;
+  --green:#1f7a4d; --green-2:#2e9963; --green-soft:#e6f4ec; --deep:#0e3a27;
+  --wood:#8a5a2b; --wood-l:#c99a5b; --cream:#f6ecd9;
+  --red:#c0392b; --red-soft:#fbeae8; --amber:#b7791f; --amber-soft:#fdf3e1;
+  --radius:16px; --shadow:0 1px 2px rgba(14,58,39,.06),0 8px 24px rgba(14,58,39,.06);
+  --carve:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%23c99a5b' stroke-opacity='.22' stroke-width='1.4'><path d='M40 4 L76 40 L40 76 L4 40 Z'/><path d='M40 14 C53 23 53 34 40 40 C27 34 27 23 40 14Z'/><path d='M40 66 C53 57 53 46 40 40 C27 46 27 57 40 66Z'/><path d='M14 40 C23 27 34 27 40 40 C34 53 23 53 14 40Z'/><path d='M66 40 C57 27 46 27 40 40 C46 53 57 53 66 40Z'/><circle cx='40' cy='40' r='3'/><path d='M0 0 C9 6 9 14 0 20 M80 0 C71 6 71 14 80 20 M0 80 C9 74 9 66 0 60 M80 80 C71 74 71 66 80 60 M0 0 C6 9 14 9 20 0 M60 0 C66 9 74 9 80 0 M0 80 C6 71 14 71 20 80 M60 80 C66 71 74 71 80 80'/></g></svg>");
+  --carve-light:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%231f7a4d' stroke-opacity='.06' stroke-width='1.3'><path d='M40 4 L76 40 L40 76 L4 40 Z'/><path d='M40 14 C53 23 53 34 40 40 C27 34 27 23 40 14Z'/><path d='M40 66 C53 57 53 46 40 40 C27 46 27 57 40 66Z'/><path d='M14 40 C23 27 34 27 40 40 C34 53 23 53 14 40Z'/><path d='M66 40 C57 27 46 27 40 40 C46 53 57 53 66 40Z'/><circle cx='40' cy='40' r='3'/></g></svg>");
+  --tumpal:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'><path d='M0 12 L12 0 L24 12Z' fill='%238a5a2b'/><path d='M6 12 L12 5 L18 12Z' fill='%23f6ecd9'/><circle cx='12' cy='10' r='1.2' fill='%238a5a2b'/></svg>");
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg) var(--carve-light);min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+.hidden{display:none!important}
+h1,h2,h3{margin:0}
+.brand-font{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:.3px}
+
+/* ---------- Login ---------- */
+.auth{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(160deg,var(--deep),#14533a 60%,var(--green));position:relative;overflow:hidden}
+.auth::before{content:"";position:absolute;inset:0;background:var(--carve);opacity:.9}
+.auth-card{position:relative;width:100%;max-width:420px;background:#fff;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.25);overflow:hidden}
+.auth-card .strip{height:12px;background:var(--tumpal) repeat-x}
+.auth-body{padding:30px 28px 28px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:48px;height:48px;border-radius:14px;background:var(--deep) var(--carve);background-size:40px;display:grid;place-items:center;border:2px solid var(--wood-l);flex:none}
+.logo-mark svg{width:26px;height:26px}
+.logo h1{font-size:30px;line-height:1;color:var(--deep)}
+.logo small{display:block;color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+.auth p.lead{color:var(--muted);font-size:14px;margin:18px 0 20px;line-height:1.55}
+.otp-inputs{display:flex;gap:8px;justify-content:space-between}
+.otp-inputs input{width:100%;aspect-ratio:1/1.15;text-align:center;font-size:22px;font-weight:700;border:1.5px solid var(--line);border-radius:12px;outline:none}
+.otp-inputs input:focus{border-color:var(--green);box-shadow:0 0 0 4px var(--green-soft)}
+.demo-note{margin-top:14px;font-size:12.5px;background:var(--amber-soft);color:#7a4f10;border-radius:10px;padding:10px 12px;line-height:1.5}
+.link-btn{background:none;border:0;color:var(--green);font-weight:600;cursor:pointer;padding:0;font-size:13px}
+
+/* ---------- Forms ---------- */
+label.f{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.input,select.input{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);outline:none;transition:.15s}
+.input:focus{border-color:var(--green);box-shadow:0 0 0 4px var(--green-soft)}
+.field{margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:11px;border:0;cursor:pointer;font-weight:700;font-size:14px;transition:.15s;white-space:nowrap}
+.btn svg{width:17px;height:17px}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:#196a42}
+.btn-ghost{background:var(--green-soft);color:var(--green)}
+.btn-ghost:hover{background:#d6ecdf}
+.btn-wood{background:var(--cream);color:var(--wood);border:1px solid #e8d5b3}
+.btn-danger{background:var(--red-soft);color:var(--red)}
+.btn-wa{background:#25d366;color:#fff}
+.btn-sm{padding:7px 11px;font-size:12.5px;border-radius:9px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* ---------- Layout ---------- */
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:var(--deep) var(--carve);color:#e9f3ed;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;border-right:4px solid var(--wood)}
+.side .logo h1{color:#fff;font-size:26px}
+.side .logo small{color:var(--wood-l)}
+.side .logo-mark{background:var(--green)}
+.nav{margin-top:28px;display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:#cfe3d7;padding:11px 12px;border-radius:11px;cursor:pointer;font-weight:600;font-size:14px;text-align:left}
+.nav button svg{width:19px;height:19px;flex:none}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav button.active{background:linear-gradient(90deg,var(--green),rgba(31,122,77,.55));color:#fff;box-shadow:inset 3px 0 0 var(--wood-l)}
+.side-foot{margin-top:auto;font-size:12px;color:#a9c6b5;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
+.side-foot b{display:block;color:#fff;font-weight:600;word-break:break-all;margin:2px 0 10px}
+.main{min-width:0;padding:0 0 40px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 32px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:8px;background:var(--tumpal) repeat-x;background-size:16px 8px;opacity:.55}
+.topbar h2{font-size:22px;font-weight:800}
+.topbar .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.clock{text-align:right;font-size:13px;color:var(--muted)}
+.clock b{display:block;font-size:20px;color:var(--deep);font-variant-numeric:tabular-nums}
+.content{padding:28px 32px}
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card h3{font-size:16px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.card h3 .h-left{display:flex;align-items:center;gap:8px}
+.card h3 .orn{width:20px;height:20px;border-radius:6px;background:var(--cream);display:grid;place-items:center;color:var(--wood);flex:none}
+.card h3 .orn svg{width:13px;height:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.stat{position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-20px;top:-20px;width:110px;height:110px;background:var(--carve);background-size:55px;filter:hue-rotate(0deg);opacity:.9}
+.stat .k{font-size:12.5px;color:var(--muted);font-weight:600}
+.stat .v{font-size:26px;font-weight:800;margin-top:6px;color:var(--deep);font-variant-numeric:tabular-nums}
+.stat .d{font-size:12px;color:var(--green);margin-top:4px;font-weight:600}
+.stat.hl{background:linear-gradient(140deg,var(--green),#145c39);color:#fff;border:0}
+.stat.hl .k,.stat.hl .d{color:#cdeedb}
+.stat.hl .v{color:#fff}
+.cols{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.cols.even{grid-template-columns:1fr 1fr}
+.cols.form-l{grid-template-columns:360px 1fr}
+.stack{display:flex;flex-direction:column;gap:20px}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;margin:0 -4px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;padding:10px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.b-green{background:var(--green-soft);color:var(--green)}
+.b-red{background:var(--red-soft);color:var(--red)}
+.b-amber{background:var(--amber-soft);color:var(--amber)}
+.b-wood{background:var(--cream);color:var(--wood)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.muted{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:14px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.toolbar .input{width:auto;flex:1;min-width:160px}
+
+/* member avatar */
+.who{display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:10px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.who b{display:block;font-weight:700}
+.who span{font-size:12px;color:var(--muted)}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.plan{border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;text-align:left;background:#fff;transition:.15s}
+.plan input{display:none}
+.plan b{display:block;font-size:13px}
+.plan span{font-size:12.5px;color:var(--muted)}
+.plan.on{border-color:var(--green);background:var(--green-soft)}
+.plan.on b{color:var(--green)}
+
+/* scanner */
+.scanner{border-radius:16px;overflow:hidden;background:var(--deep) var(--carve);min-height:300px;display:grid;place-items:center;position:relative;border:3px solid var(--wood-l)}
+#reader{width:100%}
+#reader video{border-radius:0;width:100%!important}
+.scan-idle{color:#cfe3d7;text-align:center;padding:30px;font-size:14px}
+.scan-idle svg{width:54px;height:54px;color:var(--wood-l);margin-bottom:8px}
+.scan-result{margin-top:14px;border-radius:14px;padding:16px;display:flex;gap:14px;align-items:center}
+.scan-result.ok{background:var(--green-soft);border:1px solid #bfe2cd}
+.scan-result.bad{background:var(--red-soft);border:1px solid #f1c4bf}
+.scan-result.warn{background:var(--amber-soft);border:1px solid #f0d7a7}
+.scan-result .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff}
+.scan-result.ok .ic{background:var(--green)}
+.scan-result.bad .ic{background:var(--red)}
+.scan-result.warn .ic{background:var(--amber)}
+.scan-result b{font-size:16px;display:block}
+.scan-result span{font-size:13px;color:var(--muted)}
+
+/* chart */
+.chart{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;align-items:end;height:230px;padding:10px 4px 0;border-bottom:1.5px solid var(--line)}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:pointer;position:relative}
+.bar .col{width:100%;max-width:44px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--green-2),var(--green));min-height:3px;transition:.2s}
+.bar:hover .col{filter:brightness(1.1)}
+.bar.sel .col{background:linear-gradient(180deg,var(--wood-l),var(--wood))}
+.bar .val{font-size:10.5px;font-weight:700;color:var(--deep);margin-bottom:4px;white-space:nowrap}
+.bar-labels{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;padding:6px 4px 0;font-size:11.5px;color:var(--muted);text-align:center;font-weight:600}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,30,20,.55);display:grid;place-items:center;z-index:50;padding:16px;backdrop-filter:blur(3px)}
+.modal-box{background:#fff;border-radius:20px;width:100%;max-width:400px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.3);animation:fade .2s}
+.modal-box .strip{height:10px;background:var(--tumpal) repeat-x;background-size:20px 10px}
+.modal-body{padding:22px}
+.qr-card{background:#fff;border:2px solid var(--wood-l);border-radius:16px;padding:18px;text-align:center;background-image:var(--carve-light)}
+.qr-card #qrBox{display:inline-block;padding:10px;background:#fff;border-radius:10px}
+.qr-card #qrBox img,.qr-card #qrBox canvas{display:block}
+.qr-card h4{margin:10px 0 2px;font-size:18px}
+
+/* toast */
+.toasts{position:fixed;right:18px;top:18px;z-index:80;display:flex;flex-direction:column;gap:8px;max-width:calc(100vw - 36px)}
+.toast{background:var(--deep);color:#fff;padding:12px 16px;border-radius:12px;font-size:13.5px;box-shadow:0 10px 24px rgba(0,0,0,.2);border-left:4px solid var(--wood-l);animation:fade .2s;max-width:360px}
+.toast.err{border-left-color:#ff8a7a}
+
+.pill-row{display:flex;gap:8px;flex-wrap:wrap}
+.price-row{display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.price-row .pfx{position:relative}
+.price-row .pfx::before{content:"Rp";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600;font-size:13px}
+.price-row .pfx .input{padding-left:40px}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.55}
+.divider{height:1px;background:var(--line);margin:18px 0}
+.list-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}
+.list-item:last-child{border-bottom:0}
+
+/* mobile */
+@media (max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.cols,.cols.even,.cols.form-l{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:20;border-right:0;border-top:3px solid var(--wood);flex-direction:row}
+  .side .logo,.side-foot{display:none}
+  .nav{margin:0;flex-direction:row;width:100%;justify-content:space-around;gap:0}
+  .nav button{flex-direction:column;gap:3px;font-size:10.5px;padding:7px 4px;align-items:center;text-align:center}
+  .nav button.active{box-shadow:none}
+  .main{padding-bottom:90px}
+  .topbar{padding:14px 16px}
+  .topbar h2{font-size:18px}
+  .content{padding:20px 16px}
+  .clock b{font-size:16px}
+  .plans{grid-template-columns:1fr 1fr 1fr}
+  .stats{gap:10px}
+  .stat .v{font-size:20px}
+  .price-row{grid-template-columns:1fr}
+  .chart .val{display:none}
+  .chart{gap:4px}.bar-labels{gap:4px;font-size:10px}
+  #logoutMobile{display:inline-flex!important}
+}
+@media (max-width:460px){.grid2{grid-template-columns:1fr}.plans{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ================= AUTH ================= -->
+<section class="auth" id="auth">
+  <div class="auth-card">
+    <div class="strip"></div>
+    <div class="auth-body">
+      <div class="logo">
+        <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#f6ecd9" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12"/></svg></div>
+        <div><h1 class="brand-font">Jen Home Gym</h1><small>Sistem Manajemen</small></div>
+      </div>
+
+      <!-- step: setup -->
+      <div id="stSetup" class="hidden">
+        <p class="lead">Selamat datang! Daftarkan <b>email owner</b>. Hanya email ini yang bisa masuk ke sistem.</p>
+        <div class="field"><label class="f">Email owner</label><input class="input" id="setupEmail" type="email" placeholder="owner@email.com"></div>
+        <button class="btn btn-primary btn-block" id="btnSetup">Daftarkan &amp; Lanjut</button>
+      </div>
+
+      <!-- step: email -->
+      <div id="stEmail" class="hidden">
+        <p class="lead">Masuk menggunakan email owner. Kode verifikasi 6 digit akan dikirim untuk konfirmasi.</p>
+        <div class="field"><label class="f">Email</label><input class="input" id="loginEmail" type="email" placeholder="owner@email.com"></div>
+        <button class="btn btn-primary btn-block" id="btnSendOtp">Kirim Kode Verifikasi</button>
+      </div>
+
+      <!-- step: otp -->
+      <div id="stOtp" class="hidden">
+        <p class="lead">Masukkan kode verifikasi yang dikirim ke <b id="otpTo"></b>. Kode berlaku 5 menit.</p>
+        <div class="otp-inputs" id="otpInputs">
+          <input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1">
+        </div>
+        <button class="btn btn-primary btn-block" id="btnVerify" style="margin-top:18px">Verifikasi &amp; Masuk</button>
+        <div style="display:flex;justify-content:space-between;margin-top:14px">
+          <button class="link-btn" id="btnBack">← Ganti email</button>
+          <button class="link-btn" id="btnResend">Kirim ulang kode</button>
+        </div>
+        <div class="demo-note hidden" id="demoNote"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<div class="app hidden" id="app">
+  <aside class="side">
+    <div class="logo">
+      <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#f6ecd9" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12"/></svg></div>
+      <div><h1 class="brand-font">Jen Home Gym</h1><small>Owner Panel</small></div>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+      <button data-page="members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M19 8v6M16 11h6"/></svg>Member</button>
+      <button data-page="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>Absen</button>
+      <button data-page="payments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Pembayaran</button>
+      <button data-page="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg>Laporan</button>
+      <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Pengaturan</button>
+    </nav>
+    <div class="side-foot">Masuk sebagai<b id="whoEmail"></b><button class="btn btn-wood btn-sm btn-block" id="btnLogout">Keluar</button></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><h2 id="pageTitle">Dashboard</h2><div class="sub" id="pageSub">Ringkasan aktivitas gym</div></div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="clock"><b id="clockTime">--:--:--</b><span id="clockDate"></span></div>
+        <button class="btn btn-wood btn-sm" id="logoutMobile" style="display:none">Keluar</button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="p-dashboard">
+        <div class="stats">
+          <div class="card stat hl"><div class="k">Pemasukan bulan ini</div><div class="v" id="sIncome">Rp0</div><div class="d" id="sIncomeD"></div></div>
+          <div class="card stat"><div class="k">Member aktif</div><div class="v" id="sActive">0</div><div class="d" id="sActiveD"></div></div>
+          <div class="card stat"><div class="k">Hadir hari ini</div><div class="v" id="sToday">0</div><div class="d" id="sTodayD"></div></div>
+          <div class="card stat"><div class="k">Segera habis (≤7 hari)</div><div class="v" id="sSoon">0</div><div class="d" style="color:var(--amber)">perlu diingatkan</div></div>
+        </div>
+        <div class="cols">
+          <div class="card"><h3><span class="h-left"><span class="orn">✦</span>Absensi terbaru</span><button class="btn btn-ghost btn-sm" data-goto="scan">Buka scanner</button></h3><div id="dashAtt"></div></div>
+          <div class="card"><h3><span class="h-left"><span class="orn">✦</span>Membership akan berakhir</span></h3><div id="dashSoon"></div></div>
+        </div>
+      </section>
+
+      <!-- MEMBERS -->
+      <section class="page" id="p-members">
+        <div class="cols form-l">
+          <div class="card" style="align-self:start">
+            <h3><span class="h-left"><span class="orn">✦</span>Tambah member</span></h3>
+            <form id="formMember" autocomplete="off">
+              <div class="field"><label class="f">Nama lengkap</label><input class="input" id="mName" required placeholder="cth. Budi Santoso"></div>
+              <div class="field"><label class="f">No. telepon / WhatsApp</label><input class="input" id="mPhone" required inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+              <div class="field"><label class="f">Paket membership</label><div class="plans" data-plans="m"></div></div>
+              <div class="grid2">
+                <div class="field"><label class="f">Tanggal mulai</label><input class="input" type="date" id="mStart"></div>
+                <div class="field"><label class="f">Metode bayar</label><select class="input" id="mMethod"><option>Tunai</option><option>Transfer</option><option>QRIS</option></select></div>
+              </div>
+              <div class="field" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="mPaid" checked style="width:18px;height:18px;accent-color:var(--green)"><label for="mPaid" style="font-size:13.5px">Catat pembayaran sekarang (<b id="mAmount">Rp0</b>)</label></div>
+              <button class="btn btn-primary btn-block" type="submit">Simpan &amp; Buat QR</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3><span class="h-left"><span class="orn">✦</span>Daftar member <span class="badge b-wood" id="mCount">0</span></span></h3>
+            <div class="toolbar">
+              <input class="input" id="mSearch" placeholder="Cari nama, no. telp, atau kode…">
+              <select class="input" id="mFilter" style="flex:0 0 auto;min-width:140px"><option value="all">Semua status</option><option value="active">Aktif</option><option value="soon">Segera habis</option><option value="expired">Habis</option></select>
+            </div>
+            <div class="tbl-wrap"><table><thead><tr><th>Member</th><th>Kode</th><th>Berlaku s/d</th><th>Status</th><th class="num">Aksi</th></tr></thead><tbody id="mTable"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCAN -->
+      <section class="page" id="p-scan">
+        <div class="cols even">
+          <div class="card">
+            <h3><span class="h-left"><span class="orn">✦</span>Scan QR absen</span>
+              <span class="pill-row"><button class="btn btn-primary btn-sm" id="btnCamStart">Nyalakan kamera</button><button class="btn btn-danger btn-sm hidden" id="btnCamStop">Matikan</button></span></h3>
+            <div class="scanner"><div id="reader"></div>
+              <div class="scan-idle" id="scanIdle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg><div>Tekan <b>Nyalakan kamera</b>, lalu arahkan ke QR member.</div></div>
+            </div>
+            <div id="scanResult"></div>
+            <div class="divider"></div>
+            <label class="f">Atau masukkan kode member manual</label>
+            <form id="formManual" style="display:flex;gap:8px"><input class="input mono" id="manualCode" placeholder="JHG-XXXXXX"><button class="btn btn-ghost" type="submit">Absen</button></form>
+          </div>
+          <div class="card">
+            <h3><span class="h-left"><span class="orn">✦</span>Kehadiran</span><input type="date" class="input" id="attDate" style="width:auto;padding:7px 10px;font-size:13px"></h3>
+            <div id="attList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAYMENTS -->
+      <section class="page" id="p-payments">
+        <div class="cols form-l">
+          <div class="card" style="align-self:start">
+            <h3><span class="h-left"><span class="orn">✦</span>Catat pembayaran</span></h3>
+            <form id="formPay">
+              <div class="field"><label class="f">Member</label><select class="input" id="pMember" required></select></div>
+              <div class="field"><label class="f">Paket</label><div class="plans" data-plans="p"></div></div>
+              <div class="grid2">
+                <div class="field"><label class="f">Jumlah (Rp)</label><input class="input" id="pAmount" inputmode="numeric" required></div>
+                <div class="field"><label class="f">Metode</label><select class="input" id="pMethod"><option>Tunai</option><option>Transfer</option><option>QRIS</option></select></div>
+              </div>
+              <div class="field"><label class="f">Tanggal &amp; waktu bayar</label><input class="input" type="datetime-local" id="pDate" required></div>
+              <div class="field"><label class="f">Catatan (opsional)</label><input class="input" id="pNote" placeholder="cth. diskon promo"></div>
+              <div class="hint" id="pPreview" style="margin-bottom:14px"></div>
+              <button class="btn btn-primary btn-block" type="submit">Simpan pembayaran</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3><span class="h-left"><span class="orn">✦</span>Log pembayaran</span><span class="badge b-green" id="payTotal">Rp0</span></h3>
+            <div class="toolbar">
+              <input type="month" class="input" id="payMonth" style="flex:0 0 auto">
+              <button class="btn btn-ghost btn-sm" id="payAll">Tampilkan semua</button>
+              <input class="input" id="paySearch" placeholder="Cari nama…">
+            </div>
+            <div class="tbl-wrap"><table><thead><tr><th>Waktu</th><th>Member</th><th>Paket</th><th>Metode</th><th class="num">Jumlah</th><th></th></tr></thead><tbody id="payTable"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPORT -->
+      <section class="page" id="p-report">
+        <div class="stats">
+          <div class="card stat hl"><div class="k">Total pemasukan tahun</div><div class="v" id="rYear">Rp0</div><div class="d" id="rYearD"></div></div>
+          <div class="card stat"><div class="k">Rata-rata / bulan</div><div class="v" id="rAvg">Rp0</div><div class="d">bulan dengan transaksi</div></div>
+          <div class="card stat"><div class="k">Bulan terbaik</div><div class="v" id="rBest">–</div><div class="d" id="rBestD"></div></div>
+          <div class="card stat"><div class="k">Total transaksi</div><div class="v" id="rCount">0</div><div class="d">tahun terpilih</div></div>
+        </div>
+        <div class="card" style="margin-bottom:20px">
+          <h3><span class="h-left"><span class="orn">✦</span>Pemasukan per bulan</span><select class="input" id="rYearSel" style="width:auto;padding:7px 12px"></select></h3>
+          <div class="chart" id="chart"></div>
+          <div class="bar-labels" id="chartLbl"></div>
+        </div>
+        <div class="cols">
+          <div class="card"><h3><span class="h-left"><span class="orn">✦</span>Rincian bulanan</span></h3>
+            <div class="tbl-wrap"><table><thead><tr><th>Bulan</th><th class="num">1 Bln</th><th class="num">3 Bln</th><th class="num">1 Thn</th><th class="num">Trx</th><th class="num">Total</th></tr></thead><tbody id="rTable"></tbody></table></div>
+          </div>
+          <div class="card"><h3><span class="h-left"><span class="orn">✦</span><span id="rDetailTitle">Detail bulan</span></span></h3><div id="rDetail"></div></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="p-settings">
+        <div class="cols even">
+          <div class="stack">
+            <div class="card">
+              <h3><span class="h-left"><span class="orn">✦</span>Harga membership</span></h3>
+              <form id="formPrice">
+                <div class="price-row"><b>Per bulan</b><div class="pfx"><input class="input" id="price1" inputmode="numeric"></div></div>
+                <div class="price-row"><b>Per 3 bulan</b><div class="pfx"><input class="input" id="price3" inputmode="numeric"></div></div>
+                <div class="price-row"><b>Per tahun</b><div class="pfx"><input class="input" id="price12" inputmode="numeric"></div></div>
+                <button class="btn btn-primary" type="submit">Simpan harga</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3><span class="h-left"><span class="orn">✦</span>Email owner</span></h3>
+              <div class="field"><label class="f">Email yang diizinkan login</label><input class="input" id="ownerEmail" type="email"></div>
+              <button class="btn btn-ghost" id="btnSaveOwner">Ganti email owner</button>
+              <p class="hint" style="margin-top:10px">Setelah diganti, login berikutnya wajib verifikasi ke email baru.</p>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <h3><span class="h-left"><span class="orn">✦</span>Pengiriman kode verifikasi (EmailJS)</span><span class="badge" id="ejsBadge"></span></h3>
+              <p class="hint" style="margin-top:0">Agar kode verifikasi benar-benar terkirim ke email, hubungkan akun <b>EmailJS</b> gratis (emailjs.com). Buat template email yang memakai variabel <span class="mono">{{to_email}}</span>, <span class="mono">{{passcode}}</span>, dan <span class="mono">{{gym_name}}</span>, lalu isi data di bawah. Selama belum diisi, kode ditampilkan di layar (mode demo).</p>
+              <div class="field"><label class="f">Service ID</label><input class="input mono" id="ejsService" placeholder="service_xxxxx"></div>
+              <div class="field"><label class="f">Template ID</label><input class="input mono" id="ejsTemplate" placeholder="template_xxxxx"></div>
+              <div class="field"><label class="f">Public Key</label><input class="input mono" id="ejsKey" placeholder="xxxxxxxxxxxx"></div>
+              <button class="btn btn-primary" id="btnSaveEjs">Simpan</button>
+            </div>
+            <div class="card">
+              <h3><span class="h-left"><span class="orn">✦</span>Backup data</span></h3>
+              <p class="hint" style="margin-top:0">Data tersimpan di browser perangkat ini. Rutin unduh backup, dan gunakan <b>Pulihkan</b> untuk memindahkan data ke perangkat lain.</p>
+              <div class="pill-row"><button class="btn btn-ghost" id="btnExport">Unduh backup (.json)</button><label class="btn btn-wood" style="cursor:pointer">Pulihkan dari file<input type="file" id="fileImport" accept=".json" hidden></label></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- QR modal -->
+<div class="modal hidden" id="qrModal">
+  <div class="modal-box"><div class="strip"></div>
+    <div class="modal-body">
+      <div class="qr-card" id="qrCard">
+        <div class="brand-font" style="font-size:20px;color:var(--deep);font-weight:700">Jen Home Gym</div>
+        <div class="muted" style="font-size:11px;letter-spacing:2px;margin-bottom:12px">KARTU ABSEN MEMBER</div>
+        <div id="qrBox"></div>
+        <h4 id="qrName"></h4>
+        <div class="mono muted" id="qrCode"></div>
+        <div style="margin-top:8px" id="qrExp"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px">
+        <button class="btn btn-wa" id="qrWa">Kirim via WhatsApp</button>
+        <button class="btn btn-ghost" id="qrDl">Unduh QR</button>
+      </div>
+      <button class="btn btn-wood btn-block" style="margin-top:8px" id="qrClose">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- confirm modal -->
+<div class="modal hidden" id="cfModal"><div class="modal-box"><div class="strip"></div><div class="modal-body">
+  <h3 id="cfTitle" style="font-size:18px;margin-bottom:8px"></h3><p class="muted" id="cfText" style="font-size:14px;line-height:1.55;margin:0 0 18px"></p>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn btn-ghost" id="cfNo">Batal</button><button class="btn btn-danger" id="cfYes">Ya, lanjutkan</button></div>
+</div></div></div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+(() => {
+'use strict';
+/* ================= STORAGE ================= */
+const KEY = 'jhg_data_v1', SKEY = 'jhg_session_v1';
+const defaults = () => ({
+  settings:{ ownerEmail:'', prices:{1:150000,3:400000,12:1400000}, emailjs:{service:'',template:'',key:''} },
+  members:[], payments:[], attendance:[]
+});
+let DB;
+function load(){
+  try{ DB = JSON.parse(localStorage.getItem(KEY)) || defaults(); }catch(e){ DB = defaults(); }
+  const d = defaults();
+  DB.settings = Object.assign(d.settings, DB.settings||{});
+  DB.settings.prices = Object.assign(d.settings.prices, DB.settings.prices||{});
+  DB.settings.emailjs = Object.assign(d.settings.emailjs, DB.settings.emailjs||{});
+  ['members','payments','attendance'].forEach(k=>{ if(!Array.isArray(DB[k])) DB[k]=[]; });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){ toast('Gagal menyimpan data di browser ini.', true); } }
+function getSession(){ try{ return JSON.parse(localStorage.getItem(SKEY)); }catch(e){ return null; } }
+function setSession(s){ try{ s ? localStorage.setItem(SKEY, JSON.stringify(s)) : localStorage.removeItem(SKEY); }catch(e){} }
+
+/* ================= HELPERS ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp = n => 'Rp' + Math.round(n||0).toLocaleString('id-ID');
+const rpShort = n => n>=1e9 ? (n/1e9).toFixed(1).replace('.0','')+' M' : n>=1e6 ? (n/1e6).toFixed(1).replace('.0','')+' jt' : n>=1e3 ? Math.round(n/1e3)+' rb' : String(n||0);
+const num = s => parseInt(String(s).replace(/\D/g,''),10) || 0;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const PLAN = {1:'1 Bulan',3:'3 Bulan',12:'1 Tahun'};
+const MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const MSHORT = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const ym = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}`;
+const localDT = d => `${ymd(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const fDate = iso => new Date(iso).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const fDateLong = iso => new Date(iso).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const fTime = iso => new Date(iso).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+const fDT = iso => fDate(iso) + ', ' + fTime(iso);
+const startOfDay = d => { const x = new Date(d); x.setHours(0,0,0,0); return x; };
+function addMonths(date, m){ const d = new Date(date); const day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth()+m); const last = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate(); d.setDate(Math.min(day,last)); return d; }
+function daysLeft(exp){ if(!exp) return -1; return Math.round((startOfDay(exp) - startOfDay(new Date()))/86400000); }
+function status(m){ const d = daysLeft(m.expiry); if(!m.expiry || d < 0) return {k:'expired',t:'Habis',c:'b-red',d}; if(d <= 7) return {k:'soon',t: d===0?'Habis hari ini':`${d} hari lagi`,c:'b-amber',d}; return {k:'active',t:'Aktif',c:'b-green',d}; }
+const initials = n => n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+function waNumber(p){ let s = String(p).replace(/\D/g,''); if(s.startsWith('0')) s = '62'+s.slice(1); else if(s.startsWith('8')) s = '62'+s; return s; }
+function newCode(){ const ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c; do{ c='JHG-'; for(let i=0;i<6;i++) c+=ch[Math.floor(Math.random()*ch.length)]; }while(DB.members.some(m=>m.code===c)); return c; }
+function toast(msg, err){ const t=document.createElement('div'); t.className='toast'+(err?' err':''); t.innerHTML=msg; $('#toasts').appendChild(t); setTimeout(()=>t.remove(), err?6000:3800); }
+function confirmBox(title, text){ return new Promise(res=>{ $('#cfTitle').textContent=title; $('#cfText').textContent=text; $('#cfModal').classList.remove('hidden'); const done=v=>{ $('#cfModal').classList.add('hidden'); $('#cfYes').onclick=$('#cfNo').onclick=null; res(v); }; $('#cfYes').onclick=()=>done(true); $('#cfNo').onclick=()=>done(false); }); }
+function beep(ok){ try{ const a=new (window.AudioContext||window.webkitAudioContext)(); const o=a.createOscillator(), g=a.createGain(); o.connect(g); g.connect(a.destination); o.frequency.value = ok?880:220; g.gain.value=.15; o.start(); o.stop(a.currentTime + (ok?.15:.35)); }catch(e){} }
+
+/* ================= AUTH ================= */
+let otp = null;
+const isEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+function showStep(id){ ['stSetup','stEmail','stOtp'].forEach(s=>$('#'+s).classList.toggle('hidden', s!==id)); }
+function initAuth(){
+  const s = getSession();
+  if(s && s.email === DB.settings.ownerEmail && s.until > Date.now()) return enterApp();
+  $('#auth').classList.remove('hidden'); $('#app').classList.add('hidden');
+  if(!DB.settings.ownerEmail) showStep('stSetup'); else { showStep('stEmail'); $('#loginEmail').value = ''; }
+}
+$('#btnSetup').onclick = () => {
+  const e = $('#setupEmail').value.trim().toLowerCase();
+  if(!isEmail(e)) return toast('Masukkan email yang valid.', true);
+  DB.settings.ownerEmail = e; save();
+  $('#loginEmail').value = e; sendOtp(e);
+};
+$('#btnSendOtp').onclick = () => {
+  const e = $('#loginEmail').value.trim().toLowerCase();
+  if(!isEmail(e)) return toast('Masukkan email yang valid.', true);
+  if(e !== DB.settings.ownerEmail) return toast('Email ini tidak terdaftar sebagai owner.', true);
+  sendOtp(e);
+};
+async function sendOtp(email){
+  const code = String(Math.floor(100000 + Math.random()*900000));
+  otp = { email, code, exp: Date.now() + 5*60*1000, tries:0 };
+  const ej = DB.settings.emailjs;
+  const btns = [$('#btnSendOtp'),$('#btnSetup'),$('#btnResend')]; btns.forEach(b=>b.disabled=true);
+  let sent = false;
+  if(ej.service && ej.template && ej.key && window.emailjs){
+    try{ await emailjs.send(ej.service, ej.template, {to_email:email, passcode:code, gym_name:'Jen Home Gym'}, {publicKey:ej.key}); sent = true; }
+    catch(err){ toast('Gagal mengirim email via EmailJS. Periksa pengaturan. Kode ditampilkan di layar.', true); }
+  }
+  btns.forEach(b=>b.disabled=false);
+  $('#otpTo').textContent = email;
+  const note = $('#demoNote');
+  if(sent){ note.classList.add('hidden'); toast('Kode verifikasi terkirim ke email.'); }
+  else { note.classList.remove('hidden'); note.innerHTML = `<b>Mode demo:</b> pengiriman email belum diatur, jadi kode ditampilkan di sini: <b class="mono" style="font-size:15px">${code}</b><br>Hubungkan EmailJS di menu Pengaturan agar kode dikirim ke email.`; }
+  showStep('stOtp');
+  const ins = $$('#otpInputs input'); ins.forEach(i=>i.value=''); ins[0].focus();
+}
+$$('#otpInputs input').forEach((inp,i,arr)=>{
+  inp.addEventListener('input', ()=>{ inp.value = inp.value.replace(/\D/g,'').slice(-1); if(inp.value && arr[i+1]) arr[i+1].focus(); if(arr.every(x=>x.value)) verify(); });
+  inp.addEventListener('keydown', e=>{ if(e.key==='Backspace' && !inp.value && arr[i-1]) arr[i-1].focus(); if(e.key==='Enter') verify(); });
+  inp.addEventListener('paste', e=>{ const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6); if(t.length){ e.preventDefault(); arr.forEach((x,j)=>x.value=t[j]||''); if(t.length===6) verify(); } });
+});
+function verify(){
+  const val = $$('#otpInputs input').map(i=>i.value).join('');
+  if(!otp) return;
+  if(Date.now() > otp.exp){ toast('Kode sudah kedaluwarsa. Kirim ulang kode.', true); return; }
+  if(val.length < 6) return toast('Lengkapi 6 digit kode.', true);
+  if(val !== otp.code){ otp.tries++; if(otp.tries>=5){ otp=null; showStep('stEmail'); return toast('Terlalu banyak percobaan. Minta kode baru.', true); } $$('#otpInputs input').forEach(i=>i.value=''); $('#otpInputs input').focus(); return toast('Kode salah. Coba lagi.', true); }
+  setSession({ email: otp.email, until: Date.now() + 12*3600*1000 });
+  otp = null; enterApp(); toast('Berhasil masuk. Selamat bekerja!');
+}
+$('#btnVerify').onclick = verify;
+$('#btnBack').onclick = () => { otp=null; showStep('stEmail'); };
+$('#btnResend').onclick = () => otp && sendOtp(otp.email);
+function logout(){ stopCam(); setSession(null); initAuth(); }
+$('#btnLogout').onclick = logout; $('#logoutMobile').onclick = logout;
+
+/* ================= APP / NAV ================= */
+const TITLES = { dashboard:['Dashboard','Ringkasan aktivitas gym'], members:['Member','Tambah member & kirim QR absen'], scan:['Absen','Scan QR member dengan kamera'], payments:['Pembayaran','Catat & lihat log pembayaran'], report:['Laporan Keuangan','Rincian pemasukan per bulan'], settings:['Pengaturan','Harga paket, email & backup'] };
+function enterApp(){
+  $('#auth').classList.add('hidden'); $('#app').classList.remove('hidden');
+  $('#whoEmail').textContent = DB.settings.ownerEmail;
+  go('dashboard');
+}
+function go(p){
+  if(p!=='scan') stopCam();
+  $$('#nav button').forEach(b=>b.classList.toggle('active', b.dataset.page===p));
+  $$('.page').forEach(s=>s.classList.toggle('active', s.id==='p-'+p));
+  $('#pageTitle').textContent = TITLES[p][0]; $('#pageSub').textContent = TITLES[p][1];
+  render[p] && render[p]();
+  window.scrollTo({top:0});
+}
+$$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.addEventListener('click', e=>{ const g=e.target.closest('[data-goto]'); if(g) go(g.dataset.goto); });
+function tick(){ const n=new Date(); $('#clockTime').textContent = n.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).replace(/\./g,':'); $('#clockDate').textContent = n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }
+setInterval(tick,1000); tick();
+
+/* plan pickers */
+const planSel = { m:1, p:1 };
+function renderPlans(){
+  $$('[data-plans]').forEach(box=>{
+    const k = box.dataset.plans;
+    box.innerHTML = [1,3,12].map(m=>`<label class="plan ${planSel[k]===m?'on':''}" data-m="${m}"><input type="radio" name="plan-${k}"><b>${PLAN[m]}</b><span>${rp(DB.settings.prices[m])}</span></label>`).join('');
+    box.querySelectorAll('.plan').forEach(el=>el.onclick=()=>{ planSel[k]=+el.dataset.m; renderPlans(); if(k==='p'){ $('#pAmount').value = DB.settings.prices[planSel.p].toLocaleString('id-ID'); payPreview(); } updateMAmount(); });
+  });
+  updateMAmount();
+}
+function updateMAmount(){ $('#mAmount').textContent = rp(DB.settings.prices[planSel.m]); }
+
+/* ================= DASHBOARD ================= */
+const render = {};
+render.dashboard = () => {
+  const now = new Date(), thisYM = ym(now), today = ymd(now);
+  const inc = DB.payments.filter(p=>ym(new Date(p.date))===thisYM);
+  const prev = ym(addMonths(new Date(now.getFullYear(), now.getMonth(), 1), -1));
+  const incPrev = DB.payments.filter(p=>ym(new Date(p.date))===prev).reduce((a,p)=>a+p.amount,0);
+  const total = inc.reduce((a,p)=>a+p.amount,0);
+  $('#sIncome').textContent = rp(total);
+  $('#sIncomeD').textContent = `${inc.length} transaksi · ${MONTHS[now.getMonth()]} ${now.getFullYear()}` + (incPrev? ` · bln lalu ${rpShort(incPrev)}`:'');
+  const st = DB.members.map(m=>({m,s:status(m)}));
+  $('#sActive').textContent = st.filter(x=>x.s.k!=='expired').length;
+  $('#sActiveD').textContent = `dari ${DB.members.length} member terdaftar`;
+  const att = DB.attendance.filter(a=>ymd(new Date(a.time))===today);
+  $('#sToday').textContent = att.length;
+  $('#sTodayD').textContent = fDateLong(now);
+  const soon = st.filter(x=>x.s.k==='soon').sort((a,b)=>a.s.d-b.s.d);
+  $('#sSoon').textContent = soon.length;
+  const recent = [...DB.attendance].sort((a,b)=>b.time.localeCompare(a.time)).slice(0,8);
+  $('#dashAtt').innerHTML = recent.length ? recent.map(a=>`<div class="list-item"><div class="who"><div class="av">${esc(initials(a.name))}</div><div><b>${esc(a.name)}</b><span>${fDateLong(a.time)}</span></div></div><span class="badge b-green">${fTime(a.time)}</span></div>`).join('') : `<div class="empty">Belum ada absensi.</div>`;
+  const exp = st.filter(x=>x.s.k!=='active').sort((a,b)=>b.s.d-a.s.d).slice(0,8);
+  $('#dashSoon').innerHTML = exp.length ? exp.map(({m,s})=>`<div class="list-item"><div class="who"><div class="av">${esc(initials(m.name))}</div><div><b>${esc(m.name)}</b><span>s/d ${m.expiry?fDate(m.expiry):'–'}</span></div></div><div class="actions"><span class="badge ${s.c}">${s.t}</span><button class="btn btn-wa btn-sm" data-remind="${m.id}">Ingatkan</button></div></div>`).join('') : `<div class="empty">Semua membership masih aman 👍</div>`;
+};
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-remind]'); if(!b) return;
+  const m = DB.members.find(x=>x.id===b.dataset.remind); if(!m) return;
+  const s = status(m);
+  const txt = `Halo ${m.name}, ini dari *Jen Home Gym* 💪\nMembership Anda ${s.k==='expired'?'sudah berakhir':'akan berakhir'} pada *${fDate(m.expiry)}*.\n\nPerpanjang sekarang:\n• 1 Bulan: ${rp(DB.settings.prices[1])}\n• 3 Bulan: ${rp(DB.settings.prices[3])}\n• 1 Tahun: ${rp(DB.settings.prices[12])}\n\nTerima kasih!`;
+  window.open(`https://wa.me/${waNumber(m.phone)}?text=${encodeURIComponent(txt)}`,'_blank');
+});
+
+/* ================= MEMBERS ================= */
+$('#mStart').value = ymd(new Date());
+$('#formMember').onsubmit = e => {
+  e.preventDefault();
+  const name = $('#mName').value.trim(), phone = $('#mPhone').value.trim();
+  if(!name) return toast('Nama wajib diisi.', true);
+  if(String(phone).replace(/\D/g,'').length < 9) return toast('Nomor telepon tidak valid.', true);
+  if(DB.members.some(m=>waNumber(m.phone)===waNumber(phone))) return toast('Nomor telepon ini sudah terdaftar.', true);
+  const start = $('#mStart').value ? new Date($('#mStart').value+'T00:00') : startOfDay(new Date());
+  const months = planSel.m;
+  const m = { id:uid(), code:newCode(), name, phone, joined:new Date().toISOString(), start:start.toISOString(), expiry:addMonths(start, months).toISOString() };
+  DB.members.push(m);
+  if($('#mPaid').checked){
+    DB.payments.push({ id:uid(), memberId:m.id, memberName:m.name, months, amount:DB.settings.prices[months], method:$('#mMethod').value, date:new Date().toISOString(), note:'Pendaftaran baru' });
+  }
+  save(); e.target.reset(); $('#mStart').value = ymd(new Date()); $('#mPaid').checked = true;
+  render.members(); toast(`Member <b>${esc(name)}</b> ditambahkan.`); openQR(m.id);
+};
+$('#mSearch').oninput = () => render.members();
+$('#mFilter').onchange = () => render.members();
+render.members = () => {
+  renderPlans();
+  const q = $('#mSearch').value.trim().toLowerCase(), f = $('#mFilter').value;
+  let list = DB.members.map(m=>({m,s:status(m)}));
+  if(q) list = list.filter(({m})=>(m.name+' '+m.phone+' '+m.code).toLowerCase().includes(q));
+  if(f!=='all') list = list.filter(x=>x.s.k===f);
+  list.sort((a,b)=>a.m.name.localeCompare(b.m.name));
+  $('#mCount').textContent = DB.members.length;
+  $('#mTable').innerHTML = list.length ? list.map(({m,s})=>`<tr>
+    <td><div class="who"><div class="av">${esc(initials(m.name))}</div><div><b>${esc(m.name)}</b><span>${esc(m.phone)}</span></div></div></td>
+    <td class="mono">${esc(m.code)}</td>
+    <td>${m.expiry?fDate(m.expiry):'–'}</td>
+    <td><span class="badge ${s.c}">${s.t}</span></td>
+    <td><div class="actions"><button class="btn btn-ghost btn-sm" data-qr="${m.id}">QR</button><button class="btn btn-wood btn-sm" data-pay="${m.id}">Bayar</button><button class="btn btn-danger btn-sm" data-del="${m.id}">Hapus</button></div></td></tr>`).join('')
+    : `<tr><td colspan="5"><div class="empty">${DB.members.length?'Tidak ada member yang cocok.':'Belum ada member. Tambahkan member pertama di form sebelah.'}</div></td></tr>`;
+};
+document.addEventListener('click', async e=>{
+  const q = e.target.closest('[data-qr]'); if(q) return openQR(q.dataset.qr);
+  const p = e.target.closest('[data-pay]'); if(p){ go('payments'); $('#pMember').value = p.dataset.pay; payPreview(); return; }
+  const d = e.target.closest('[data-del]');
+  if(d){ const m = DB.members.find(x=>x.id===d.dataset.del); if(!m) return;
+    if(await confirmBox('Hapus member?', `${m.name} akan dihapus dan QR-nya tidak berlaku lagi. Riwayat pembayaran & absensi tetap tersimpan untuk laporan.`)){
+      DB.members = DB.members.filter(x=>x.id!==m.id); save(); render.members(); toast('Member dihapus.'); } }
+});
+
+/* QR */
+let qrMember = null;
+function openQR(id){
+  const m = DB.members.find(x=>x.id===id); if(!m) return; qrMember = m;
+  const box = $('#qrBox'); box.innerHTML='';
+  if(window.QRCode) new QRCode(box,{ text:m.code, width:200, height:200, colorDark:'#0e3a27', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.H });
+  else box.innerHTML = '<div class="muted" style="padding:30px">Library QR gagal dimuat (cek koneksi internet).</div>';
+  $('#qrName').textContent = m.name; $('#qrCode').textContent = m.code;
+  const s = status(m); $('#qrExp').innerHTML = `<span class="badge ${s.c}">Berlaku s/d ${m.expiry?fDate(m.expiry):'–'}</span>`;
+  $('#qrModal').classList.remove('hidden');
+}
+$('#qrClose').onclick = () => $('#qrModal').classList.add('hidden');
+$('#qrModal').onclick = e => { if(e.target.id==='qrModal') $('#qrModal').classList.add('hidden'); };
+$('#qrWa').onclick = () => {
+  const m = qrMember; if(!m) return;
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=10&color=0e3a27&data=${encodeURIComponent(m.code)}`;
+  const txt = `Halo ${m.name}! 👋\nSelamat bergabung di *Jen Home Gym* 💪\n\nIni QR absen pribadi Anda (jangan dibagikan ke orang lain):\n${qrUrl}\n\nKode member: *${m.code}*\nMembership berlaku s/d: *${fDate(m.expiry)}*\n\nTunjukkan QR ini ke owner setiap datang untuk absen. Terima kasih!`;
+  window.open(`https://wa.me/${waNumber(m.phone)}?text=${encodeURIComponent(txt)}`,'_blank');
+};
+$('#qrDl').onclick = () => {
+  const m = qrMember; const src = $('#qrBox canvas'); if(!m || !src) return toast('QR belum tersedia.', true);
+  const W=480,H=620,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  x.fillStyle='#ffffff'; x.fillRect(0,0,W,H);
+  x.fillStyle='#0e3a27'; x.fillRect(0,0,W,90);
+  for(let i=0;i<W;i+=24){ x.fillStyle='#8a5a2b'; x.beginPath(); x.moveTo(i,102); x.lineTo(i+12,90); x.lineTo(i+24,102); x.fill(); }
+  x.fillStyle='#ffffff'; x.font='bold 30px Georgia,serif'; x.textAlign='center'; x.fillText('Jen Home Gym',W/2,52);
+  x.fillStyle='#c99a5b'; x.font='600 12px sans-serif'; x.fillText('KARTU ABSEN MEMBER',W/2,74);
+  x.imageSmoothingEnabled=false; x.drawImage(src,90,130,300,300);
+  x.fillStyle='#15281e'; x.font='bold 24px sans-serif'; x.fillText(m.name,W/2,475);
+  x.fillStyle='#5f7368'; x.font='16px monospace'; x.fillText(m.code,W/2,503);
+  x.fillStyle='#1f7a4d'; x.font='600 15px sans-serif'; x.fillText('Berlaku s/d '+fDate(m.expiry),W/2,540);
+  x.strokeStyle='#c99a5b'; x.lineWidth=4; x.strokeRect(2,2,W-4,H-4);
+  const a=document.createElement('a'); a.download=`QR ${m.name.replace(/[^\w ]+/g,'')} ${m.code}.png`; a.href=c.toDataURL('image/png'); a.click();
+};
+
+/* ================= SCAN / ATTENDANCE ================= */
+let cam = null, lastScan = {code:'',t:0};
+$('#attDate').value = ymd(new Date());
+$('#attDate').onchange = () => render.scan();
+$('#btnCamStart').onclick = async () => {
+  if(!window.Html5Qrcode) return toast('Library scanner gagal dimuat. Pastikan ada koneksi internet.', true);
+  try{
+    cam = new Html5Qrcode('reader');
+    $('#scanIdle').classList.add('hidden');
+    await cam.start({facingMode:'environment'}, {fps:10, qrbox:{width:230,height:230}}, onScan, ()=>{});
+    $('#btnCamStart').classList.add('hidden'); $('#btnCamStop').classList.remove('hidden');
+  }catch(err){
+    $('#scanIdle').classList.remove('hidden'); cam = null;
+    toast('Kamera tidak bisa dibuka. Izinkan akses kamera di browser, dan buka website lewat https atau langsung dari file.', true);
+  }
+};
+async function stopCam(){
+  if(cam){ try{ await cam.stop(); cam.clear(); }catch(e){} cam=null; }
+  $('#scanIdle') && $('#scanIdle').classList.remove('hidden');
+  $('#btnCamStart').classList.remove('hidden'); $('#btnCamStop').classList.add('hidden');
+}
+$('#btnCamStop').onclick = stopCam;
+function onScan(text){
+  const now = Date.now(); if(text===lastScan.code && now-lastScan.t < 4000) return;
+  lastScan = {code:text,t:now}; checkIn(text.trim());
+}
+$('#formManual').onsubmit = e => { e.preventDefault(); const v=$('#manualCode').value.trim().toUpperCase(); if(v){ checkIn(v); $('#manualCode').value=''; } };
+function showResult(type, title, sub){
+  const ic = type==='ok' ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>' : type==='warn' ? '<b style="font-size:22px">!</b>' : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  $('#scanResult').innerHTML = `<div class="scan-result ${type}"><div class="ic">${ic}</div><div><b>${title}</b><span>${sub}</span></div></div>`;
+}
+function checkIn(code){
+  const m = DB.members.find(x=>x.code.toUpperCase()===code.toUpperCase());
+  if(!m){ beep(false); return showResult('bad','QR tidak dikenal', `Kode "${esc(code)}" tidak terdaftar sebagai member.`); }
+  const s = status(m);
+  if(s.k==='expired'){ beep(false); return showResult('bad', esc(m.name)+' — membership habis', `Berakhir ${m.expiry?fDate(m.expiry):'–'}. Absen ditolak, silakan perpanjang dulu.`); }
+  const today = ymd(new Date());
+  const already = DB.attendance.find(a=>a.memberId===m.id && ymd(new Date(a.time))===today);
+  if(already){ beep(false); return showResult('warn', esc(m.name)+' sudah absen', `Tercatat hari ini pukul ${fTime(already.time)}.`); }
+  const rec = { id:uid(), memberId:m.id, name:m.name, code:m.code, time:new Date().toISOString() };
+  DB.attendance.push(rec); save(); beep(true);
+  showResult(s.k==='soon'?'warn':'ok', 'Selamat datang, '+esc(m.name)+'!', `Absen ${fTime(rec.time)} · membership ${s.k==='soon'?'<b>'+s.t+'</b>':'aktif'} s/d ${fDate(m.expiry)}`);
+  $('#attDate').value = today; render.scan();
+}
+render.scan = () => {
+  const day = $('#attDate').value || ymd(new Date());
+  const list = DB.attendance.filter(a=>ymd(new Date(a.time))===day).sort((a,b)=>b.time.localeCompare(a.time));
+  $('#attList').innerHTML = `<div class="hint" style="margin-bottom:6px">${fDateLong(day+'T00:00')} · <b>${list.length}</b> orang hadir</div>` + (list.length ? list.map((a,i)=>`<div class="list-item"><div class="who"><div class="av">${list.length-i}</div><div><b>${esc(a.name)}</b><span class="mono">${esc(a.code||'')}</span></div></div><div class="actions"><span class="badge b-green">${fTime(a.time)}</span><button class="btn btn-danger btn-sm" data-delatt="${a.id}" title="Hapus">✕</button></div></div>`).join('') : `<div class="empty">Belum ada yang absen di tanggal ini.</div>`);
+};
+document.addEventListener('click', async e=>{
+  const b = e.target.closest('[data-delatt]'); if(!b) return;
+  if(await confirmBox('Hapus catatan absen?','Catatan kehadiran ini akan dihapus.')){ DB.attendance = DB.attendance.filter(a=>a.id!==b.dataset.delatt); save(); render.scan(); }
+});
+
+/* ================= PAYMENTS ================= */
+let payAll = false;
+$('#payMonth').value = ym(new Date());
+$('#payMonth').onchange = () => { payAll=false; render.payments(); };
+$('#payAll').onclick = () => { payAll=!payAll; render.payments(); };
+$('#paySearch').oninput = () => render.payments();
+$('#pAmount').oninput = e => { const v=num(e.target.value); e.target.value = v? v.toLocaleString('id-ID'):''; };
+$('#pMember').onchange = payPreview; $('#pDate').onchange = payPreview;
+function payPreview(){
+  const m = DB.members.find(x=>x.id===$('#pMember').value);
+  if(!m){ $('#pPreview').innerHTML=''; return; }
+  const base = m.expiry && new Date(m.expiry) > new Date() ? new Date(m.expiry) : startOfDay(new Date($('#pDate').value || Date.now()));
+  const ne = addMonths(base, planSel.p);
+  $('#pPreview').innerHTML = `Masa aktif <b>${esc(m.name)}</b>: ${m.expiry?fDate(m.expiry):'–'} → <b style="color:var(--green)">${fDate(ne.toISOString())}</b>`;
+}
+$('#formPay').onsubmit = e => {
+  e.preventDefault();
+  const m = DB.members.find(x=>x.id===$('#pMember').value); if(!m) return toast('Pilih member.', true);
+  const amount = num($('#pAmount').value); if(!amount) return toast('Jumlah pembayaran wajib diisi.', true);
+  const date = new Date($('#pDate').value); if(isNaN(date)) return toast('Tanggal tidak valid.', true);
+  const months = planSel.p;
+  const prevExpiry = m.expiry || null;
+  const base = m.expiry && new Date(m.expiry) > new Date() ? new Date(m.expiry) : startOfDay(date);
+  m.expiry = addMonths(base, months).toISOString();
+  DB.payments.push({ id:uid(), memberId:m.id, memberName:m.name, months, amount, method:$('#pMethod').value, date:date.toISOString(), note:$('#pNote').value.trim(), prevExpiry, newExpiry:m.expiry });
+  save(); $('#pNote').value=''; $('#pDate').value = localDT(new Date());
+  $('#payMonth').value = ym(date); payAll=false;
+  render.payments(); toast(`Pembayaran ${rp(amount)} dari <b>${esc(m.name)}</b> dicatat. Aktif s/d ${fDate(m.expiry)}.`);
+};
+render.payments = () => {
+  renderPlans();
+  const sel = $('#pMember'), cur = sel.value;
+  const ms = [...DB.members].sort((a,b)=>a.name.localeCompare(b.name));
+  sel.innerHTML = ms.length ? `<option value="">— pilih member —</option>` + ms.map(m=>`<option value="${m.id}">${esc(m.name)} · ${esc(m.phone)}</option>`).join('') : `<option value="">Belum ada member</option>`;
+  if(cur) sel.value = cur;
+  if(!$('#pAmount').value) $('#pAmount').value = DB.settings.prices[planSel.p].toLocaleString('id-ID');
+  if(!$('#pDate').value) $('#pDate').value = localDT(new Date());
+  payPreview();
+  const q = $('#paySearch').value.trim().toLowerCase(), mon = $('#payMonth').value;
+  let list = DB.payments.filter(p => payAll || ym(new Date(p.date))===mon);
+  if(q) list = list.filter(p=>p.memberName.toLowerCase().includes(q));
+  list.sort((a,b)=>b.date.localeCompare(a.date));
+  $('#payAll').textContent = payAll ? 'Per bulan' : 'Tampilkan semua';
+  const tot = list.reduce((a,p)=>a+p.amount,0);
+  $('#payTotal').textContent = (payAll?'Semua: ':'') + rp(tot);
+  $('#payTable').innerHTML = list.length ? list.map(p=>`<tr><td><b>${fDate(p.date)}</b><div class="muted" style="font-size:12px">${fTime(p.date)}</div></td><td>${esc(p.memberName)}${p.note?`<div class="muted" style="font-size:12px">${esc(p.note)}</div>`:''}</td><td><span class="badge b-wood">${PLAN[p.months]||p.months+' bln'}</span></td><td>${esc(p.method)}</td><td class="num"><b>${rp(p.amount)}</b></td><td><button class="btn btn-danger btn-sm" data-delpay="${p.id}" title="Hapus">✕</button></td></tr>`).join('')
+    : `<tr><td colspan="6"><div class="empty">Tidak ada pembayaran ${payAll?'':'di '+MONTHS[+mon.slice(5)-1]+' '+mon.slice(0,4)}.</div></td></tr>`;
+};
+document.addEventListener('click', async e=>{
+  const b = e.target.closest('[data-delpay]'); if(!b) return;
+  const p = DB.payments.find(x=>x.id===b.dataset.delpay); if(!p) return;
+  if(await confirmBox('Hapus pembayaran?', `Pembayaran ${rp(p.amount)} dari ${p.memberName} akan dihapus dari log & laporan. Masa aktif member dikembalikan seperti sebelum pembayaran ini (jika tercatat).`)){
+    const m = DB.members.find(x=>x.id===p.memberId);
+    if(m && p.newExpiry && m.expiry===p.newExpiry) m.expiry = p.prevExpiry || null;
+    DB.payments = DB.payments.filter(x=>x.id!==p.id); save(); render.payments(); toast('Pembayaran dihapus.');
+  }
+});
+
+/* ================= REPORT ================= */
+let rSelMonth = new Date().getMonth();
+$('#rYearSel').onchange = () => render.report();
+render.report = () => {
+  const years = new Set(DB.payments.map(p=>new Date(p.date).getFullYear())); years.add(new Date().getFullYear());
+  const ys = [...years].sort((a,b)=>b-a), sel = $('#rYearSel'), cur = +sel.value || new Date().getFullYear();
+  sel.innerHTML = ys.map(y=>`<option ${y===cur?'selected':''}>${y}</option>`).join('');
+  const Y = +sel.value;
+  const rows = MONTHS.map((_,i)=>({i, list:[], tot:0, by:{1:0,3:0,12:0}}));
+  DB.payments.forEach(p=>{ const d=new Date(p.date); if(d.getFullYear()!==Y) return; const r=rows[d.getMonth()]; r.list.push(p); r.tot+=p.amount; r.by[p.months]=(r.by[p.months]||0)+p.amount; });
+  const yTot = rows.reduce((a,r)=>a+r.tot,0), withTrx = rows.filter(r=>r.list.length), cnt = rows.reduce((a,r)=>a+r.list.length,0);
+  const best = [...rows].sort((a,b)=>b.tot-a.tot)[0];
+  $('#rYear').textContent = rp(yTot); $('#rYearD').textContent = 'Tahun '+Y;
+  $('#rAvg').textContent = rp(withTrx.length ? yTot/withTrx.length : 0);
+  $('#rBest').textContent = best.tot ? MONTHS[best.i] : '–'; $('#rBestD').textContent = best.tot ? rp(best.tot) : 'belum ada data';
+  $('#rCount').textContent = cnt;
+  const max = Math.max(1, ...rows.map(r=>r.tot));
+  $('#chart').innerHTML = rows.map(r=>`<div class="bar ${r.i===rSelMonth?'sel':''}" data-month="${r.i}" title="${MONTHS[r.i]}: ${rp(r.tot)}"><span class="val">${r.tot?rpShort(r.tot):''}</span><div class="col" style="height:${Math.max(1.5,r.tot/max*88)}%"></div></div>`).join('');
+  $('#chartLbl').innerHTML = MSHORT.map(m=>`<span>${m}</span>`).join('');
+  $('#rTable').innerHTML = rows.map(r=>`<tr data-month="${r.i}" style="cursor:pointer;${r.i===rSelMonth?'background:var(--cream)':''}"><td><b>${MONTHS[r.i]}</b></td><td class="num">${r.by[1]?rpShort(r.by[1]):'–'}</td><td class="num">${r.by[3]?rpShort(r.by[3]):'–'}</td><td class="num">${r.by[12]?rpShort(r.by[12]):'–'}</td><td class="num">${r.list.length||'–'}</td><td class="num"><b>${r.tot?rp(r.tot):'–'}</b></td></tr>`).join('') + `<tr style="background:var(--green-soft)"><td><b>Total ${Y}</b></td><td class="num">${rpShort(rows.reduce((a,r)=>a+r.by[1],0))}</td><td class="num">${rpShort(rows.reduce((a,r)=>a+r.by[3],0))}</td><td class="num">${rpShort(rows.reduce((a,r)=>a+r.by[12],0))}</td><td class="num">${cnt}</td><td class="num"><b>${rp(yTot)}</b></td></tr>`;
+  const r = rows[rSelMonth];
+  $('#rDetailTitle').textContent = `Detail ${MONTHS[rSelMonth]} ${Y}`;
+  const byDay = {}; r.list.forEach(p=>{ const k=ymd(new Date(p.date)); (byDay[k]=byDay[k]||[]).push(p); });
+  const days = Object.keys(byDay).sort().reverse();
+  $('#rDetail').innerHTML = days.length ? `<div class="hint" style="margin-bottom:6px">Total <b style="color:var(--green)">${rp(r.tot)}</b> dari ${r.list.length} transaksi</div>` + days.map(k=>{ const L=byDay[k].sort((a,b)=>b.date.localeCompare(a.date)); return `<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--wood);border-bottom:1px dashed #e8d5b3;padding-bottom:4px"><span>${fDateLong(k+'T00:00')}</span><span>${rp(L.reduce((a,p)=>a+p.amount,0))}</span></div>${L.map(p=>`<div class="list-item" style="font-size:13px"><span><b>${fTime(p.date)}</b> · ${esc(p.memberName)} <span class="badge b-wood">${PLAN[p.months]||''}</span></span><b>${rp(p.amount)}</b></div>`).join('')}</div>`; }).join('') : `<div class="empty">Tidak ada pemasukan di bulan ini.</div>`;
+};
+document.addEventListener('click', e=>{ const b = e.target.closest('#p-report [data-month]'); if(b){ rSelMonth = +b.dataset.month; render.report(); } });
+
+/* ================= SETTINGS ================= */
+render.settings = () => {
+  [1,3,12].forEach(m=>$('#price'+m).value = DB.settings.prices[m].toLocaleString('id-ID'));
+  $('#ownerEmail').value = DB.settings.ownerEmail;
+  const ej = DB.settings.emailjs; $('#ejsService').value=ej.service; $('#ejsTemplate').value=ej.template; $('#ejsKey').value=ej.key;
+  const on = ej.service && ej.template && ej.key;
+  $('#ejsBadge').className = 'badge '+(on?'b-green':'b-amber'); $('#ejsBadge').textContent = on?'Terhubung':'Mode demo';
+};
+['price1','price3','price12'].forEach(id=>$('#'+id).oninput=e=>{ const v=num(e.target.value); e.target.value=v?v.toLocaleString('id-ID'):''; });
+$('#formPrice').onsubmit = e => { e.preventDefault(); const p={1:num($('#price1').value),3:num($('#price3').value),12:num($('#price12').value)}; if(!p[1]||!p[3]||!p[12]) return toast('Semua harga wajib diisi.', true); DB.settings.prices=p; save(); $('#pAmount').value=''; toast('Harga membership disimpan.'); };
+$('#btnSaveOwner').onclick = async () => { const e=$('#ownerEmail').value.trim().toLowerCase(); if(!isEmail(e)) return toast('Email tidak valid.', true); if(e===DB.settings.ownerEmail) return toast('Email sama dengan sebelumnya.'); if(await confirmBox('Ganti email owner?',`Anda akan keluar dan harus login ulang dengan verifikasi ke ${e}.`)){ DB.settings.ownerEmail=e; save(); logout(); toast('Email owner diganti. Silakan login.'); } };
+$('#btnSaveEjs').onclick = () => { DB.settings.emailjs = {service:$('#ejsService').value.trim(), template:$('#ejsTemplate').value.trim(), key:$('#ejsKey').value.trim()}; save(); render.settings(); toast('Pengaturan EmailJS disimpan.'); };
+$('#btnExport').onclick = () => { const b=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`backup-jen-home-gym-${ymd(new Date())}.json`; a.click(); };
+$('#fileImport').onchange = async e => { const f=e.target.files[0]; if(!f) return; try{ const d=JSON.parse(await f.text()); if(!d.settings||!Array.isArray(d.members)) throw 0; if(await confirmBox('Pulihkan backup?','Semua data saat ini akan diganti dengan isi file backup.')){ localStorage.setItem(KEY, JSON.stringify(d)); load(); save(); toast('Data berhasil dipulihkan.'); go('dashboard'); } }catch(err){ toast('File backup tidak valid.', true); } e.target.value=''; };
+
+/* ================= START ================= */
+load(); initAuth();
+})();
+</script>
+</body>
+</html>
